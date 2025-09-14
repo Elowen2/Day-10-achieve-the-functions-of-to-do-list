@@ -34,13 +34,33 @@ function TodoInput({addTodo}){
     );
 }
 
+
+function TodoItem({todo}){
+    return(
+        <li className="todo-item">
+            {todo.text}
+            <button className="delete-btn">x</button>
+        </li>
+    );
+}
+
+
+function TodoList({todos}){
+    return(
+        <ul className="todo-list">
+            {todos.map((todo,index) => (
+                <TodoItem key={index} todo={todo}/>
+            ))}
+        </ul>
+    );
+}
+
 //main component
 function App() {
     const[todos,setTodos] = useState([]);
 
     const addTodo  = (text) =>{
         setTodos([...todos,{text,done:false}]);
-        console.log("Added to to-do list",todos);
     };
 
   return (
@@ -52,7 +72,7 @@ function App() {
 
         <TodoInput addTodo={addTodo}/>
         <ul className="todo-list"></ul>
-        {/* add todolist here */}
+        {todos.length > 0 && <TodoList todos={todos} />}
     </div>
   );
 }
