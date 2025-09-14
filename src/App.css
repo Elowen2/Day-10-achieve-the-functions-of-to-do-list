@@ -39,3 +39,8 @@
   border: 1px solid black;
   cursor: pointer;
 }
+
+.todo-done{
+  text-decoration: line-through;
+  color: gray;
+}

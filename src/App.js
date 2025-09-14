@@ -35,21 +35,33 @@ function TodoInput({addTodo}){
 }
 
 
-function TodoItem({todo}){
+function TodoItem({todo,index,toggleDone,deleteTodo}){
     return(
-        <li className="todo-item">
+        <li key={index}
+            className={todo.done ? 'todo-done':''}
+            onClick={() => toggleDone(index)}>
             {todo.text}
-            <button className="delete-btn">x</button>
+            <button className="delete-btn"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        deleteTodo(index);}}>
+                x
+            </button>
         </li>
     );
 }
 
 
-function TodoList({todos}){
+function TodoList({todos,toggleDone,deleteTodo}){
     return(
         <ul className="todo-list">
             {todos.map((todo,index) => (
-                <TodoItem key={index} todo={todo}/>
+                <TodoItem key={index}
+                          todo={todo}
+                          index={index}
+                          toggleDone={toggleDone}
+                          deleteTodo={deleteTodo}
+                />
             ))}
         </ul>
     );
@@ -63,8 +75,19 @@ function App() {
         setTodos([...todos,{text,done:false}]);
     };
 
-  return (
-    <div className="App">
+    const toggleDone = (index) =>{
+        const newTodos = [...todos];
+        newTodos[index].done = !newTodos[index].done;
+        setTodos(newTodos);
+    };
+
+    const deleteTodo = (index) =>{
+        const newTodos = todos.filter((_,i) => i !== index);
+        setTodos(newTodos);
+    };
+
+    return (
+      <div className="App">
         <h2>Todo List</h2>
         <p>
           Add the things you need to do today...
@@ -72,8 +95,8 @@ function App() {
 
         <TodoInput addTodo={addTodo}/>
         <ul className="todo-list"></ul>
-        {todos.length > 0 && <TodoList todos={todos} />}
-    </div>
+        {todos.length > 0 && (<TodoList todos={todos} toggleDone={toggleDone} deleteTodo={deleteTodo}/>)}
+      </div>
   );
 }
 
