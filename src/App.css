@@ -1,0 +1,26 @@
+.App {
+  text-align: center;
+  margin: 20px;
+}
+
+.todo-input {
+  margin: 10px 0;
+}
+
+.todo-input input {
+  padding: 5px;
+  width: 200px;
+}
+
+.add-btn {
+  padding: 5px 10px;
+  background-color:blue;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+}
