@@ -89,12 +89,9 @@ function App() {
     return (
       <div className="App">
         <h2>Todo List</h2>
-        <p>
-          Add the things you need to do today...
-        </p>
-
+        {/* only show the text if there is no todolist */}
+        {todos.length === 0 && <p>Add the things you need to do today...</p>}
         <TodoInput addTodo={addTodo}/>
-        <ul className="todo-list"></ul>
         {todos.length > 0 && (<TodoList todos={todos} toggleDone={toggleDone} deleteTodo={deleteTodo}/>)}
       </div>
   );
